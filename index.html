@@ -1,0 +1,786 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lasse Trienens</title>
+
+<style>
+
+/* GENERAL DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding-left: 220px;
+    background-color: #ffffff;
+    color: #333333;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* LEFT SIDEBAR */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 240px;
+    background-color: #333333;
+    border-right: 1px solid #dedfe2;
+    overflow-y: auto;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    padding: 55px 20px;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-links a {
+    display: block;
+    padding: 12px 18px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    border-left: 3px solid transparent;
+    border-radius: 3px;
+    transition: background-color 0.15s;
+}
+
+.nav-links a:hover {
+    background-color: #e3e8ee;
+    color: #354b5e;
+}
+
+.nav-links a[aria-current="page"] {
+    background-color: #e3e8ee;
+    border-left-color: #354b5e;
+    color: #354b5e;
+    font-weight: bold;
+}
+
+/* PAGE TITLE */
+
+.banner {
+    background-color: #ffffff;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 45px 40px 0;
+    text-align: left;
+}
+
+.banner h1 {
+    color: #354b5e;
+    font-weight: 400;
+    font-size: 38px;
+    margin: 0;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #dedfe2;
+}
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 40px;
+    min-height: 65vh;
+}
+
+/* PROFILE */
+
+.profile {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.profile img {
+    width: 100%;
+    height: auto;
+}
+
+/* HEADINGS */
+
+h2 {
+    font-size: 27px;
+    font-weight: 400;
+    color: #354b5e;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 20px;
+    font-weight: 400;
+    color: #354b5e;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* LINKS */
+
+a {
+    color: #315b84;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* RESEARCH PAPERS */
+
+.paper {
+    margin-bottom: 28px;
+}
+
+.paper-title {
+    font-weight: bold;
+}
+
+.paper a {
+    display: inline-block;
+    margin-top: 4px;
+}
+
+/* PAGE NAVIGATION */
+
+section {
+    display: none;
+}
+
+section.active {
+    display: block;
+}
+
+/* LISTS */
+
+li {
+    margin-bottom: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #eeeeee;
+    margin: 70px 40px 0;
+    padding: 25px;
+    text-align: center;
+    color: #888888;
+    font-size: 13px;
+}
+
+/* TABLET DESIGN */
+
+@media (max-width: 850px) {
+
+    .profile {
+        grid-template-columns: 1fr;
+    }
+
+    .profile img {
+        max-width: 220px;
+    }
+
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 650px) {
+
+    body {
+        padding-left: 0;
+    }
+
+    header {
+        position: static;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #dedfe2;
+    }
+
+    nav {
+        padding: 15px;
+    }
+
+    .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav-links a {
+        padding: 8px 10px;
+        border-left: none;
+        font-size: 14px;
+    }
+
+    .banner {
+        padding: 25px 20px 0;
+    }
+
+    .banner h1 {
+        font-size: 30px;
+    }
+
+    main {
+        padding: 0 20px;
+        margin-top: 25px;
+    }
+
+    footer {
+        margin: 50px 20px 0;
+    }
+
+}
+.profile-name {
+    font-size: 38px;
+    font-weight: 400;
+    color: #333333;
+    margin-top: 0;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+.site-name {
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 50px;
+    text-align: center;
+}
+</style>
+
+</head>
+
+<body>
+
+
+<!-- LEFT NAVIGATION -->
+
+<header>
+
+    <nav>
+<a class="site-name" href="#home">Lasse Trienens</a>
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#research">Research</a>
+
+            <a href="#teaching">Teaching</a>
+
+            <a href="#conferences">Conferences</a>
+
+            <a href="CV.pdf" target="_blank">CV</a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- PAGE TITLE -->
+
+<div class="banner">
+
+    <h1 id="page-title">Lasse Trienens</h1>
+
+</div>
+
+
+<main>
+
+
+<!-- HOME -->
+
+<section id="home" class="active">
+
+    <div class="profile">
+
+        <div>
+
+            <img src="profile.jpg" alt="Lasse Trienens">
+
+        </div>
+
+        <div>
+<h1 class="profile-name">Dr. Lasse Trienens</h1>
+            <h2>Welcome to my homepage</h2>
+
+            <p>
+                I hold a PhD in Economics from the University
+                of Göttingen. My doctoral thesis was supervised by
+                Helmut Herwartz (University of Göttingen),
+                Frank Smets (Bank for International
+                Settlements), and Kerstin Bernoth
+                (DIW Berlin).
+            </p>
+
+            <p>
+                In fall 2025, I visited Johns Hopkins
+                University as a Visiting Research Scholar
+                under the supervision of Francesco Bianchi.
+            </p>
+
+<div class="jmp-highlight">
+
+    <h3>Job Market Paper</h3>
+
+    <div class="paper-title">
+        Identifying fiscal surprise and news shocks:
+        A natural language approach
+    </div>
+
+    <a href="JMP.pdf" target="_blank">Paper (PDF)</a>
+
+</div>
+
+            <h3>Research Interests</h3>
+
+            <p>
+                Monetary economics, macroeconomics, international macroeconomics
+            </p>
+	 	Structural vector autoregressions, DSGE models, local projections, natural language processing
+
+            <p>
+
+            </p>
+
+            <p>
+                You can find my recent research
+                <a href="#research">here</a>.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RESEARCH -->
+
+<section id="research">
+
+    <h2>Publications</h2>
+
+    <div class="paper">
+
+        <div class="paper-title">
+            Neo-Fisherism and fiscal solvency:
+            Reinterpreting the determination of inflation,
+            yields, and the debt ratio
+        </div>
+
+        <div>with Helmut Herwartz</div>
+
+        <div><i>Economic Modelling, 2025</i></div>
+
+        <a href="https://www.sciencedirect.com/science/article/pii/S0264999325003335"
+           target="_blank">
+           Published paper
+        </a>
+
+    </div>
+
+
+    <h2>Working Papers</h2>
+
+    <div class="paper">
+
+        <div class="paper-title">
+            Identifying fiscal surprise and news shocks:
+            A natural language approach
+        </div>
+
+        <div><i>Preliminary version</i></div>
+
+        <a href="https://www.researchgate.net/publication/391453326_Identifying_fiscal_surprise_and_news_shocks_A_natural_language_approach"
+           target="_blank">
+           Working paper
+        </a>
+
+    </div>
+
+
+    <div class="paper">
+
+        <div class="paper-title">
+            Drivers of trend inflation and the neo-Fisher
+            effect: Evidence from the United States
+        </div>
+
+        <div>with Helmut Herwartz</div>
+
+        <div><i>Submitted</i></div>
+
+        <a href="https://www.researchgate.net/publication/410878752_Drivers_of_trend_inflation_and_the_neo-Fisher_effect_Evidence_from_the_United_States"
+           target="_blank">
+           Working paper
+        </a>
+
+    </div>
+
+
+    <div class="paper">
+
+        <div class="paper-title">
+            External Drivers of the US Dollar
+            and Global Safe-Asset Demand
+        </div>
+
+        <div>with Kerstin Bernoth and Helmut Herwartz</div>
+
+        <div><i>Submitted</i></div>
+
+        <a href="https://www.researchgate.net/publication/398909568_External_Drivers_of_US_Dollar_Exchange_Rates_and_the_Convenience_Yield"
+           target="_blank">
+           Working paper
+        </a>
+
+    </div>
+
+<h2>Work in Progress</h2>
+
+<div class="paper">
+    <div class="paper-title">
+        Fiscal News and the US Treasury Yield Dynamics
+    </div>
+    <div>with Helmut Herwartz and Hui Ma</div>
+</div>
+
+<div class="paper">
+    <div class="paper-title">
+        Falling stars: Implications of fiscal and monetary
+        policies for the secular decline in US interest rates
+    </div>
+    <div>with Helmut Herwartz</div>
+</div>
+
+</section>
+
+
+
+
+<!-- TEACHING -->
+
+<section id="teaching">
+
+    <h2>University of Göttingen</h2>
+
+<h3>Winter Semester 2025/26</h3>
+
+    <ul>
+
+        <li>
+            Business and Economics Forecasting (Master)
+
+        </li>
+
+    </ul>
+
+
+    <h3>Summer Semester 2025</h3>
+
+    <ul>
+
+        <li>
+            Seminar in angewandter Ökonometrie (Bachelor)
+        </li>
+
+        <li>
+            Introduction to Time Series Analysis (Master)
+        </li>
+
+    </ul>
+
+
+    <h3>Winter Semester 2024/25</h3>
+
+    <ul>
+
+        <li>
+            Business and Economics Forecasting (Master)
+        </li>
+
+    </ul>
+
+
+    <h3>Summer Semester 2024</h3>
+
+    <ul>
+
+        <li>
+            Introduction to Time Series Analysis (Master)
+        </li>
+
+    </ul>
+
+
+    <h3>Winter Semester 2023/24</h3>
+
+    <ul>
+
+        <li>
+            Business and Economics Forecasting (Master)
+        </li>
+
+        <li>
+            Multivariate Time Series Analysis (Master)
+        </li>
+
+    </ul>
+
+</section>
+
+
+<!-- CONFERENCES -->
+
+<section id="conferences">
+
+    <h2>Conferences</h2>
+
+
+    <h3>2026</h3>
+
+    <div class="paper">
+
+        <b>
+            30th Annual International Conference on
+            Macroeconomic Analysis and International Finance
+        </b>
+
+        <div>Greece | 2026</div>
+
+    </div>
+
+
+    <div class="paper">
+
+        <b>
+            8th Bundesbank Workshop for Young Scientists
+            on Applied Economics
+        </b>
+
+        <div>Germany | 2026</div>
+
+    </div>
+
+
+    <h3>2025</h3>
+
+    <div class="paper">
+
+        <b>
+            25th IWH-CIREQ-GW-BOKERI Macroeconometric
+            Workshop: International Macroeconomics
+        </b>
+
+        <div>Germany | 2025</div>
+
+    </div>
+
+
+    <div class="paper">
+
+        <b>
+            9th PhD Meeting in Economics
+        </b>
+
+        <div>Greece | 2025</div>
+
+    </div>
+
+
+    <h3>2024</h3>
+
+    <div class="paper">
+
+        <b>
+            28th Annual International Conference on
+            Macroeconomic Analysis and International Finance
+        </b>
+
+        <div>Greece | 2024</div>
+
+    </div>
+
+
+    <div class="paper">
+
+        <b>
+            38th Annual Meeting of the European
+            Economic Association
+        </b>
+
+        <div>Netherlands | 2024</div>
+
+    </div>
+
+
+    <h3>2023</h3>
+
+    <div class="paper">
+
+        <b>
+            Asia-Pacific Conference on Economics &amp; Finance
+        </b>
+
+        <div>Singapore | 2023</div>
+
+    </div>
+
+
+    <!-- TRAINING SCHOOLS -->
+
+    <h2>Training Schools</h2>
+
+    <div class="paper">
+
+        <b>
+            Empirical Methods for Business-Cycle Analysis
+        </b>
+
+        <div>Christian Wolf</div>
+
+        <div>DIW Berlin | May 2024</div>
+
+    </div>
+
+
+    <div class="paper">
+
+        <b>
+            Analysis of Macroeconomic Data
+            using Local Projections
+        </b>
+
+        <div>Òscar Jordà</div>
+
+        <div>EABCN Training School | September 2023</div>
+
+    </div>
+
+
+    <div class="paper">
+
+        <b>
+            Econometrics of Energy Markets
+        </b>
+
+        <div>Christiane Baumeister</div>
+
+        <div>ARGE Masterclass, DIW Berlin | July 2023</div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    &copy; Lasse Trienens
+
+</footer>
+
+
+<!-- JAVASCRIPT NAVIGATION -->
+
+<script>
+
+function showPage() {
+
+    const pages = {
+
+        home: "Dr. Lasse Trienens",
+
+        research: "Research",
+
+        teaching: "Teaching",
+
+        conferences: "Conferences"
+
+    };
+
+    let page = window.location.hash.substring(1);
+
+    if (!Object.prototype.hasOwnProperty.call(pages, page)) {
+
+        page = "home";
+
+    }
+
+    document.querySelectorAll("main section")
+        .forEach(section => {
+
+            section.classList.remove("active");
+
+        });
+
+    document.getElementById(page)
+        .classList.add("active");
+
+    document.querySelector(".banner").style.display = page === "home" ? "none" : "block";
+
+
+    /* Highlight active navigation link */
+
+    document.querySelectorAll(".nav-links a")
+        .forEach(link => {
+
+            if (link.getAttribute("href") === "#" + page) {
+
+                link.setAttribute("aria-current", "page");
+
+            } else {
+
+                link.removeAttribute("aria-current");
+
+            }
+
+        });
+
+
+    window.scrollTo(0, 0);
+
+}
+
+window.addEventListener("hashchange", showPage);
+
+window.addEventListener("DOMContentLoaded", showPage);
+
+</script>
+
+</body>
+
+</html>
