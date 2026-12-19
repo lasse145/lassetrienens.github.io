@@ -19,7 +19,7 @@
 
 body {
     margin: 0;
-    padding-left: 220px;
+    padding-left: 240px;
     background-color: #ffffff;
     color: #333333;
     font-family: Arial, Helvetica, sans-serif;
@@ -272,6 +272,62 @@ footer {
     margin-bottom: 50px;
     text-align: center;
 }
+/* RESPONSIVE COLLAPSIBLE NAVIGATION */
+.menu-toggle {
+    display: none;
+}
+
+@media (max-width: 1000px) {
+    body { padding-left: 0; }
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #dedfe2;
+        overflow: visible;
+    }
+    nav { padding: 8px 10px; }
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 8px 6px;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        font: inherit;
+        font-size: 15px;
+        cursor: pointer;
+    }
+    .nav-links { display: none; }
+    nav.menu-open .nav-links {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 2px;
+        overflow-x: auto;
+    }
+    .nav-links a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 8px 5px;
+        border-left: none;
+        font-size: 12px;
+    }
+}
+@media (max-width: 380px) {
+    .nav-links a { font-size: 11px; padding: 8px 3px; }
+}
+.menu-toggle:focus-visible, .nav-links a:focus-visible {
+    outline: 2px solid #b8d5f0;
+    outline-offset: -2px;
+}
+footer a { color: #315b84; }
+#impressum address { font-style: normal; margin-bottom: 20px; }
 </style>
 
 </head>
@@ -283,8 +339,11 @@ footer {
 
 <header>
 
-    <nav>
-        <div class="nav-links">
+    <nav aria-label="Main navigation">
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links">
+            <span>Menu</span><span class="menu-icon" aria-hidden="true">&#9776;</span>
+        </button>
+        <div class="nav-links" id="nav-links">
 
             <a href="#home">Home</a>
 
@@ -704,10 +763,25 @@ footer {
 </section>
 
 
+<!-- IMPRINT -->
+<section id="impressum" lang="de">
+    <h2>Angaben gemäß § 18 Abs. 1 MStV</h2>
+    <address>
+        Dr. Lasse Trienens<br>
+        [Straße und Hausnummer]<br>
+        [Postleitzahl und Ort]<br>
+        Deutschland
+    </address>
+    <p>E-Mail: <a href="mailto:lassetrienens@gmail.com">lassetrienens@gmail.com</a></p>
+</section>
+
 </main>
 
 
 <!-- FOOTER -->
+<footer>
+    <a href="#impressum">Imprint / Impressum</a>
+</footer>
 
 
 
@@ -725,7 +799,8 @@ function showPage() {
 
         teaching: "Teaching",
 
-        conferences: "Conferences"
+        conferences: "Conferences",
+        impressum: "Imprint / Impressum"
 
     };
 
@@ -768,9 +843,33 @@ function showPage() {
         });
 
 
+    document.getElementById("page-title").textContent = pages[page];
+    closeMenu();
     window.scrollTo(0, 0);
 
 }
+
+const nav = document.querySelector("header nav");
+const menuToggle = document.querySelector(".menu-toggle");
+function setMenu(open) {
+    nav.classList.toggle("menu-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.querySelector(".menu-icon").textContent = open ? "×" : "☰";
+}
+function closeMenu() { setMenu(false); }
+menuToggle.addEventListener("click", () => {
+    setMenu(!nav.classList.contains("menu-open"));
+});
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("menu-open")) {
+        closeMenu();
+        menuToggle.focus();
+    }
+});
+window.matchMedia("(max-width: 1000px)").addEventListener("change", closeMenu);
 
 window.addEventListener("hashchange", showPage);
 
