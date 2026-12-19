@@ -235,7 +235,7 @@ footer {
     .nav-links a {
         padding: 8px 10px;
         border-left: none;
-        font-size: 14px;
+        font-size: 16px;
     }
 
     .banner {
@@ -288,39 +288,63 @@ footer {
         border-bottom: 1px solid #dedfe2;
         overflow: visible;
     }
-    nav { padding: 8px 10px; }
+    nav { padding: 8px 10px; align-items: flex-end; }
     .menu-toggle {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        padding: 8px 6px;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
         border: 0;
         background: transparent;
         color: #fff;
         font: inherit;
-        font-size: 15px;
+        font-size: 26px;
         cursor: pointer;
+        position: relative;
+        z-index: 103;
     }
-    .nav-links { display: none; }
-    nav.menu-open .nav-links {
+    .nav-links {
         display: flex;
-        flex-direction: row;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 88%;
+        background: #333333;
+        flex-direction: column;
         flex-wrap: nowrap;
-        justify-content: space-between;
-        gap: 2px;
-        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 8px;
+        padding: 75px 20px 25px;
+        overflow-y: auto;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform 0.25s ease, visibility 0.25s;
+        z-index: 102;
+    }
+    nav.menu-open .nav-links {
+        transform: translateX(0);
+        visibility: visible;
+        box-shadow: -8px 0 25px rgba(0,0,0,.2);
+    }
+    nav.menu-open::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.3);
+        z-index: 101;
     }
     .nav-links a {
         flex: 0 0 auto;
-        white-space: nowrap;
-        padding: 8px 5px;
-        border-left: none;
-        font-size: 12px;
+        width: 100%;
+        padding: 12px 18px;
+        border-left: 3px solid transparent;
+        font-size: 16px;
     }
-}
-@media (max-width: 380px) {
-    .nav-links a { font-size: 11px; padding: 8px 3px; }
+    @media (prefers-reduced-motion: reduce) {
+        .nav-links { transition: none; }
+    }
 }
 .menu-toggle:focus-visible, .nav-links a:focus-visible {
     outline: 2px solid #b8d5f0;
@@ -340,8 +364,8 @@ footer a { color: #315b84; }
 <header>
 
     <nav aria-label="Main navigation">
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links">
-            <span>Menu</span><span class="menu-icon" aria-hidden="true">&#9776;</span>
+        <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <span class="menu-icon" aria-hidden="true">&#9776;</span>
         </button>
         <div class="nav-links" id="nav-links">
 
@@ -854,6 +878,7 @@ const menuToggle = document.querySelector(".menu-toggle");
 function setMenu(open) {
     nav.classList.toggle("menu-open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     menuToggle.querySelector(".menu-icon").textContent = open ? "×" : "☰";
 }
 function closeMenu() { setMenu(false); }
@@ -862,6 +887,9 @@ menuToggle.addEventListener("click", () => {
 });
 document.querySelectorAll(".nav-links a").forEach(link => {
     link.addEventListener("click", closeMenu);
+});
+document.addEventListener("click", event => {
+    if (nav.classList.contains("menu-open") && !menuToggle.contains(event.target) && !document.getElementById("nav-links").contains(event.target)) closeMenu();
 });
 document.addEventListener("keydown", event => {
     if (event.key === "Escape" && nav.classList.contains("menu-open")) {
