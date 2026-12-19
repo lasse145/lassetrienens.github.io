@@ -486,9 +486,13 @@ footer a { color: #315b84; }
                 You can find my recent research
                 <a href="#research">here</a>.
             </p>
-			<p>
-			    You can contact me <a href="#contact">here</a>.
-			</p>
+            <div class="home-contact">
+                <p>Please feel free to contact me regarding research, collaborations, or professional opportunities.</p>
+                <button type="button" class="contact-button">
+                    <span aria-hidden="true">&#9993;</span> Contact me via email
+                </button>
+                <p class="contact-note">Opens your default email application.</p>
+            </div>
         </div>
 
     </div>
@@ -840,7 +844,7 @@ footer a { color: #315b84; }
 <!-- CONTACT -->
 <section id="contact">
     <p>Please feel free to contact me regarding research, collaborations, or professional opportunities.</p>
-    <button type="button" class="contact-button" id="email-button">
+    <button type="button" class="contact-button">
         <span aria-hidden="true">&#9993;</span> Contact me via email
     </button>
     <p class="contact-note">Opens your default email application.</p>
@@ -954,11 +958,11 @@ document.addEventListener("keydown", event => {
 });
 window.matchMedia("(max-width: 1000px)").addEventListener("change", closeMenu);
 
-document.getElementById("email-button").addEventListener("click", function() {
+document.querySelectorAll(".contact-button").forEach(button => button.addEventListener("click", function() {
     const user = "lasse" + "trienens";
     const domain = "gmail" + ".com";
     window.location.href = "mailto:" + user + "@" + domain;
-});
+}));
 window.addEventListener("hashchange", showPage);
 
 window.addEventListener("DOMContentLoaded", showPage);
